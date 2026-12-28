@@ -1,4 +1,4 @@
-GAINPATH FINMART Pvt Ltd — Official Website
+GAINPATHFINMART Pvt Ltd — Official Website
 
 Pathway to Gain Prosperity — A production web platform designed, developed, and deployed for GAINPATH FINMART Pvt Ltd, an AMFI Registered Mutual Fund Distributor (ARN-344292) offering mutual funds, insurance, fixed deposits, loans, and goal-based financial planning.
 
@@ -163,6 +163,7 @@ Designed, developed, and deployed by [Your Name] — [GitHub Profile URL] / [Lin
 
 License & Usage Rights
 
-Proprietary — All Rights Reserved © 2025 GAINPATH FINMART Pvt Ltd.
+Proprietary - All Rights Reserved © 2025 GAINPATHFINMART Pvt Ltd.
+Developed by Priyanshu Nijhawan.
 
 This repository is made public strictly for portfolio demonstration and code review purposes. You may view the source code to evaluate the implementation, but you may not copy, modify, redistribute, or use the code, branding, or business assets for commercial or personal projects without prior written permission from the author and GAINPATH FINMART Pvt Ltd.
