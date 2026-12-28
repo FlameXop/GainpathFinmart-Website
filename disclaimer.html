@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms and Conditions - GAINPATH FINMART</title>
+      <link rel="icon" type="image/png" href="images/logo.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================
+           1. GLOBAL & RESET STYLES
+           ============================ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #fff;
+            color: #1E1E1E;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* ============================
+           2. HEADER / NAVBAR STYLES
+           ============================ */
+        .top-bar {
+            background: #0B3C5D;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 40px;
+            font-size: 14px;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 80px;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,.05);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0B3C5D;
+        }
+
+        .navbar nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        .navbar nav a {
+            color: #333;
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .navbar nav a:hover { color: #0B3C5D; }
+
+        /* ============================
+           3. PAGE HERO STYLES
+           ============================ */
+        .service-hero {
+            background: linear-gradient(135deg, #0b3c5d, #134e70);
+            color: #fff;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .service-hero h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* ============================
+           4. CONTENT STYLES (TERMS TEXT)
+           ============================ */
+        .section {
+            padding: 80px 20px;
+        }
+
+        .about-text {
+            max-width: 900px;
+            margin: 0 auto;
+            color: #333;
+            font-size: 16px; /* Explicit 16px request */
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+        }
+
+        /* ============================
+           5. CTA SECTION STYLES
+           ============================ */
+        .mf-cta {
+            background: linear-gradient(135deg, #0B3C5D, #165b8a);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .mf-cta h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .mf-cta p {
+            font-size: 18px;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .cta-btn {
+            background: #F57C00;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background 0.3s;
+            display: inline-block;
+        }
+
+        .cta-btn:hover {
+            background: #d96d00;
+        }
+
+        /* ============================
+           6. NEW REPLICA FOOTER STYLES
+           ============================ */
+        .replica-footer {
+            background-color: #ffffff;
+            color: #333333;
+            padding: 60px 20px 40px;
+            font-family: 'Poppins', sans-serif;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: justify;
+        }
+
+        .footer-disclaimer {
+            font-size: 16px; /* Explicit 16px request */
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #4a4a4a;
+        }
+
+        .amfi-details {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .amfi-details p { margin-bottom: 8px; }
+        
+        .amfi-details a { 
+            color: #333; 
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .footer-bottom-links {
+            text-align: center;
+            border-top: 1px solid #ddd;
+            padding-top: 25px;
+            margin-top: 20px;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .copyright {
+            color: #666;
+            margin-right: 10px;
+            display: inline-block;
+        }
+
+        .legal-links { display: inline-block; }
+
+        .legal-links a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 700;
+            margin: 0 5px;
+            transition: color 0.3s ease;
+        }
+
+        .legal-links a:hover {
+            color: #0B3C5D;
+            text-decoration: underline;
+        }
+
+        /* ============================
+           7. RESPONSIVE MEDIA QUERIES
+           ============================ */
+        @media (max-width: 768px) {
+            .navbar { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            .top-bar { display: none; } /* Hide top bar on mobile for cleanliness */
+            .service-hero h1 { font-size: 32px; }
+            
+            /* Footer Mobile Adjustments */
+            .footer-disclaimer { text-align: left; font-size: 15px; }
+            .footer-bottom-links { display: flex; flex-direction: column; gap: 15px; }
+            .copyright { margin-right: 0; margin-bottom: 10px; }
+        }
+        
+        /* Simple Reveal Animation Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Add this to your CSS */
+.highlight-text {
+    color: #F57C00;  /* GainPath Orange */
+    font-weight: 700; /* Bold */
+}
+
+/* Optional: Style for the extra product line */
+.footer-products {
+    text-align: center;
+    font-size: 15px;
+    margin-bottom: 20px;
+    color: #333;
+    font-weight: 500;
+}
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <span>Welcome to  GAINPATH FINMART</span>
+        <span>Call Us: +91 9971400096,9958850096</span>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo">GAINPATH FINMART</div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+        
+            <a href="contact.html">Contact</a>
+        </nav>
+    </nav>
+
+    <header class="service-hero">
+        <div class="container">
+            <h1>Disclaimer</h1>
+            <p class="subtitle">Please read carefully</p>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container about-text">
+            
+            <p>These are our terms and conditions for usage of the website and the related services offered by GAINPATH FINMARTt. (‘Related Services’ hereafter means Stock Market Trading / Mutual Funds / ULIPs / Investment Recommendations and Analysis given through E-Mail, Messenger, Mobile Phone, Mobile SMS, Telephone or in any other form, manner or media).</p>
+
+            <p>GAINPATH FINMART owns this website and all its contents & related services. You agree and understand that the information and material contained in this website and the related services offered by GAINPATH FINMART.</p>
+
+            <p>‘Research’ implies and constitutes your consent to the terms and conditions mentioned below. You also agree that GAINPATH FINMART can modify or alter the terms and conditions of the use of this service without any liability.</p>
+
+            <p>The contents of this site & related services offered by GAINPATH FINMART are solely the personal views of the contributors. GAINPATH FINMART reserves the right to make modifications and alterations to the contents of this website. Users are advised to use the data for the purpose of information only and rely on their own judgment while making investment or trading decisions. The investments or trades discussed or recommended in this website & related services offered by GAINPATH FINMART may not be suitable for all investors.</p>
+
+            <p>GAINPATH FINMART does not warranty the timeliness, accuracy or quality of the electronic content and takes no responsibility for any loss or profit arising out of decisions being made by anyone acting on the analysis or recommendations published in this website.</p>
+
+            <p>The contents of this website & the related services offered by GAINPATH FINMART cannot be copied, reproduced, republished, uploaded, posted, transmitted or distributed for any non-personal use without obtaining prior permission from GAINPATH FINMART. Any person who intends to use the services rendered by GainPath Finmart should do so only after due consideration of the above as well as all other factors.</p>
+
+            <p>GAINPATH FINMART is not responsible for the contents of any of the linked sites. By providing access to other websites nor recommending nor endorsing the content available in the linked websites. If you do not agree to any of the terms mentioned in this agreement, you should kindly exit the site.</p>
+
+        </div>
+    </section>
+
+    <section class="mf-cta reveal">
+        <div class="container">
+            <h2>Need Expert Guidance?</h2>
+            <p>Talk to our advisors and build the right investment strategy.</p>
+            <a href="contact.html" class="cta-btn">Contact Us</a>
+        </div>
+    </section>
+
+    <footer class="replica-footer">
+        <div class="footer-content">
+          
+         <p class="footer-disclaimer">
+     <span class="highlight-text"> Mutual Fund investments</span> are subject to market risks, read all scheme related documents carefully. Past performance is not an indicator of future returns. Before making an investment, please contact the investment expert for designing a portfolio that suits your needs. However, if you plan to create a portfolio yourself, please consider your individual needs and understand the risks involved.
+    </p>
+ <p class="footer-disclaimer">
+           <span class="highlight-text"> BONDS </span>: RBI Bond | Capital Gain Bonds | Gold BONDS
+            </p>
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> Risk Factors</span> – Investments in Mutual Funds are subject to Market Risks. Read all scheme related documents carefully before investing. Mutual Fund Schemes do not assure or guarantee any returns. Past performances of any Mutual Fund Scheme may or may not be sustained in future. There is no guarantee that the investment objective of any suggested scheme shall be achieved.
+    </p>
+      
+          <div class="amfi-details">
+            <p>AMFI Registered Mutual Fund Distributor | ARN- 344292 | Date of initial Registration: 04/11/2017 | Current validity: 31/10/2028.</p>
+            <p class="grievance">Grievance email id- <a href="mailto:gainpathfinmart@gmail.com">gainpathfinmart@gmail.com</a></p>
+          </div>
+      
+          <div class="footer-bottom-links">
+            <span class="copyright">Copyright ©2025 GAINPATH FINMART. All rights reserved.</span>
+            <nav class="legal-links">
+                         <a href="disclaimer.html">Disclaimer</a> |
+              <a href="disclouser.html">Disclosure</a> |
+              <a href="privacy.html">Privacy Policy</a> |
+              <a href="tc.html">T & C</a> |
+              <a href="https://www.sebi.gov.in/filings/mutual-funds.html">SID/SAI/KIM</a> |
+              <a href="https://resources.investwellonline.com/due-diligence/AMFI_Code-of-Conduct.pdf">Code of Conduct</a>
+            </nav>
+          </div>
+      
+        </div>
+      </footer>
+
+    <script>
+        window.addEventListener('scroll', reveal);
+        function reveal(){
+            var reveals = document.querySelectorAll('.reveal');
+            for(var i = 0; i < reveals.length; i++){
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+                if(revealtop < windowheight - revealpoint){
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        // Trigger once on load
+        reveal();
+    </script>
+
+</body>
+</html>

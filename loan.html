@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Services | GAINPATH FINMART</title>
+<link rel="icon" type="image/png" href="images/logo.jpg">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- MODULAR CSS (Standard Design System) --- */
+:root {
+  --primary: #0b2f45;
+  --accent: #F57C00;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body { background: var(--bg); color: var(--text-main); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+/* 1. GLASS NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: var(--primary); }
+.logo img { height: 40px; width: auto; }
+.navbar nav { display: flex; gap: 25px; }
+.navbar nav a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 15px; transition: color 0.3s; }
+.navbar nav a:hover, .navbar nav a.active { color: var(--primary); }
+
+@media (max-width: 768px) {
+  .navbar { padding: 10px 20px; flex-direction: column; align-items: flex-start; }
+  .navbar nav { width: 100%; overflow-x: auto; padding: 10px 0; gap: 20px; white-space: nowrap; scrollbar-width: none; }
+  .navbar nav::-webkit-scrollbar { display: none; }
+}
+
+/* 2. HERO SECTION */
+.page-hero {
+  background: radial-gradient(circle at center, #134e70 0%, #0b2f45 100%);
+  padding: 80px 20px 100px;
+  text-align: center;
+  color: #fff;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+.page-hero h1 { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+.page-hero p { font-size: 18px; color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto; }
+
+/* 3. BENTO LAYOUT ENGINE */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+.content-wrapper { margin-top: -60px; }
+
+.main-card {
+  background: var(--card-bg);
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  border: 1px solid var(--border);
+  margin-bottom: 40px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+}
+.bento-item {
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+  transition: transform 0.3s;
+}
+.bento-item:hover { transform: translateY(-5px); border-color: var(--accent); }
+.bento-item h3 { color: var(--primary); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 20px; }
+.bento-item ul { padding-left: 20px; color: var(--text-muted); }
+.bento-item li { margin-bottom: 8px; }
+.icon-box { width: 40px; height: 40px; background: #f1f5f9; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: var(--accent); }
+
+/* 4. CTA SECTION */
+.cta-box {
+  background: linear-gradient(135deg, #0b2f45, #134e70);
+  border-radius: 30px;
+  padding: 60px 40px;
+  text-align: center;
+  color: white;
+  margin-top: 60px;
+  box-shadow: 0 20px 40px rgba(11, 47, 69, 0.3);
+}
+.cta-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 14px 35px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 700;
+  margin-top: 25px;
+  transition: transform 0.2s;
+}
+.cta-btn:hover { transform: scale(1.05); }
+
+/* 5. FOOTER STYLES (PRESERVED) */
+.mf-footer{ background:#000; color:#fff; padding:60px 0; }
+.footer-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:30px; }
+.mf-footer h4{ color:var(--accent); margin-bottom:12px; }
+.mf-footer p{ color:#d1d5db; font-size:15px; }
+.replica-footer { background-color: #ffffff; color: #333333; padding: 60px 20px 40px; font-family: 'Poppins', sans-serif; border-top: 1px solid #e5e5e5; margin-top: 80px; }
+.footer-content { max-width: 1200px; margin: 0 auto; text-align: justify; }
+.footer-disclaimer { font-size: 16px; line-height: 1.6; margin-bottom: 25px; color: #4a4a4a; }
+.amfi-details { text-align: center; margin: 40px 0; font-size: 16px; font-weight: 600; color: #000; }
+.amfi-details p { margin-bottom: 8px; }
+.amfi-details a { color: #333; text-decoration: none; }
+.footer-bottom-links { text-align: center; border-top: 1px solid #ddd; padding-top: 25px; margin-top: 20px; font-size: 16px; font-weight: 600; }
+.copyright { color: #666; margin-right: 10px; }
+.legal-links { display: inline-block; }
+.legal-links a { text-decoration: none; color: #000; font-weight: 700; margin: 0 5px; transition: color 0.3s ease; }
+.legal-links a:hover { color: #0B3C5D; text-decoration: underline; }
+.highlight-text { color: #F57C00; font-weight: 700; }
+
+@media (max-width: 768px) {
+  .footer-disclaimer { text-align: left; font-size: 15px; }
+  .footer-bottom-links { display: flex; flex-direction: column; gap: 15px; }
+  .page-hero h1 { font-size: 32px; }
+  .main-card { padding: 25px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <img src="images/logo.jpg" alt="GainPath Logo">
+    GAINPATH FINMART
+  </div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="fund-categories.html">Fund Performance</a>
+    <a href="products.html" class="active">Products & Services</a>
+    <a href="calculators.html">Calculators</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Loan Services</h1>
+    <p>Smart financing solutions for every need.</p>
+  </div>
+</section>
+
+<div class="container content-wrapper">
+  
+  <div class="main-card">
+    <p style="font-size: 18px; color: var(--primary); font-weight: 600;">
+      We assist with home, personal, education, and business loans with competitive interest rates.
+    </p>
+  </div>
+
+  <div class="bento-grid">
+    
+    <div class="bento-item">
+      <h3><div class="icon-box"><i class="fa-solid fa-hand-holding-dollar"></i></div> Why Loan?</h3>
+      <ul>
+        <li>Lower interest rates</li>
+        <li>Flexible repayment</li>
+        <li>Quick processing</li>
+        <li>Expert guidance</li>
+      </ul>
+    </div>
+
+    <div class="bento-item">
+      <h3><div class="icon-box"><i class="fa-solid fa-compass-drafting"></i></div> Our Approach</h3>
+      <p style="color:var(--text-muted);">
+        Loans should be recommended based on clear need, repayment capacity, and cost efficiency, ensuring EMIs remain comfortable while aligning with the client’s overall financial goals.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="cta-box">
+    <h2>Need Expert Guidance?</h2>
+    <p>Talk to our advisors and build the right investment strategy.</p>
+    <a href="contact.html" class="cta-btn">Contact Us</a>
+  </div>
+
+</div>
+
+<footer class="replica-footer">
+  <div class="footer-content">
+    <p class="footer-disclaimer">
+      <span class="highlight-text">Mutual Fund investments</span> are subject to market risks, read all scheme related documents carefully. Past performance is not an indicator of future returns. Before making an investment, please contact the investment expert for designing a portfolio that suits your needs. However, if you plan to create a portfolio yourself, please consider your individual needs and understand the risks involved.
+    </p>
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> BONDS </span>: RBI Bond | Capital Gain Bonds | Gold BONDS
+    </p>
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> Risk Factors</span> – Investments in Mutual Funds are subject to Market Risks. Read all scheme related documents carefully before investing. Mutual Fund Schemes do not assure or guarantee any returns. Past performances of any Mutual Fund Scheme may or may not be sustained in future. There is no guarantee that the investment objective of any suggested scheme shall be achieved.
+    </p>
+
+    <div class="amfi-details">
+      <p>AMFI Registered Mutual Fund Distributor | ARN- 344292 | Date of initial Registration: 04/11/2017 | Current validity: 31/10/2028.</p>
+      <p class="grievance">Grievance email id- <a href="mailto:gainpathfinmart@gmail.com">gainpathfinmart@gmail.com</a></p>
+    </div>
+
+    <div class="footer-bottom-links">
+      <span class="copyright">Copyright ©2025 GAINPATH FINMART. All rights reserved.</span>
+      <nav class="legal-links">
+        <a href="disclaimer.html">Disclaimer</a> |
+        <a href="disclouser.html">Disclosure</a> |
+        <a href="privacy.html">Privacy Policy</a> |
+        <a href="tc.html">T & C</a> |
+        <a href="https://www.sebi.gov.in/filings/mutual-funds.html">SID/SAI/KIM</a> |
+        <a href="https://resources.investwellonline.com/due-diligence/AMFI_Code-of-Conduct.pdf">Code of Conduct</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

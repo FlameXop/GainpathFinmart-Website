@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fund Performance | GainPath Finmart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="images/logo.jpg">
+<style>
+:root{
+  --primary:#0b3a5c;
+  --accent:#ff9800;
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --text:#1f2933;
+  --muted:#6b7280;
+  --pos:#16a34a;
+  --neg:#dc2626;
+}
+
+*{box-sizing:border-box;font-family:Inter,Segoe UI,sans-serif;}
+
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* HEADER */
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding:18px 30px;
+  font-size:22px;
+  font-weight:600;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* CONTROLS */
+.controls{
+  display:flex;
+  gap:20px;
+  padding:25px 30px;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+}
+
+.controls input,
+.controls select{
+  padding:12px 14px;
+  font-size:15px;
+  border-radius:10px;
+  border:1px solid #d1d5db;
+  width:260px;
+}
+
+/* TABLE */
+.container{
+  padding:30px;
+}
+
+.table{
+  background:var(--card);
+  border-radius:18px;
+  box-shadow:0 25px 60px rgba(0,0,0,.08);
+  overflow:hidden;
+}
+
+.table-header,
+.row{
+  display:grid;
+  grid-template-columns: 3fr 1fr 1fr 1fr 1fr 1fr 1fr;
+  padding:18px 20px;
+  align-items:center;
+}
+
+.table-header{
+  background:#f1f5f9;
+  font-weight:600;
+  font-size:14px;
+}
+
+.row{
+  border-top:1px solid #e5e7eb;
+  transition:background .25s ease;
+}
+
+.row:hover{
+  background:#f9fafb;
+}
+
+.fund-name{
+  font-weight:600;
+}
+
+.category{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.pos{color:var(--pos);font-weight:600;}
+.neg{color:var(--neg);font-weight:600;}
+
+.footer-note{
+  margin-top:25px;
+  font-size:13px;
+  color:#6b7280;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  ðŸ“ˆ Fund Performance
+</div>
+
+<div class="controls">
+  <input type="text" id="search" placeholder="Search fund name...">
+
+  <select id="categoryFilter">
+    <option value="All">All Categories</option>
+    <option value="Large Cap">Large Cap</option>
+    <option value="Flexi Cap">Flexi Cap</option>
+    <option value="Hybrid">Hybrid</option>
+  </select>
+
+  <select id="sortBy">
+    <option value="">Sort by</option>
+    <option value="1W">1 Week</option>
+    <option value="1Y">1 Year</option>
+    <option value="2Y">2 Year</option>
+    <option value="4Y">4 Year</option>
+    <option value="5Y">5 Year</option>
+  </select>
+</div>
+
+<div class="container">
+  <div class="table">
+    <div class="table-header">
+      <div>Fund</div>
+      <div>NAV</div>
+      <div>1W</div>
+      <div>1Y</div>
+      <div>2Y</div>
+      <div>4Y</div>
+      <div>5Y</div>
+    </div>
+
+    <div id="fundRows"></div>
+  </div>
+
+  <div class="footer-note">
+    Mutual Fund investments are subject to market risks. Past performance may or may not be sustained in the future.
+  </div>
+</div>
+
+<script>
+const funds = [
+  {code:"120503", name:"SBI Bluechip Fund", category:"Large Cap"},
+  {code:"118989", name:"HDFC Flexi Cap Fund", category:"Flexi Cap"},
+  {code:"120466", name:"HDFC Balanced Advantage Fund", category:"Hybrid"}
+];
+
+const periods = {
+  "1W":7,
+  "1Y":365,
+  "2Y":730,
+  "4Y":1460,
+  "5Y":1825
+};
+
+let fundData = [];
+
+function calcReturn(data, days){
+  const latest = data[0];
+  const target = new Date(latest.date.split("-").reverse().join("-"));
+  target.setDate(target.getDate() - days);
+
+  const past = data.find(d=>{
+    const dt = new Date(d.date.split("-").reverse().join("-"));
+    return dt <= target;
+  });
+
+  if(!past) return null;
+  return (((latest.nav - past.nav) / past.nav) * 100).toFixed(2);
+}
+
+async function loadFunds(){
+  fundData = [];
+  for(const fund of funds){
+    const res = await fetch(`https://api.mfapi.in/mf/${fund.code}`);
+    const json = await res.json();
+    const nav = json.data;
+
+    const returns = {};
+    for(const p in periods){
+      returns[p] = calcReturn(nav, periods[p]);
+    }
+
+    fundData.push({
+      ...fund,
+      nav: nav[0].nav,
+      returns
+    });
+  }
+  render();
+}
+
+function render(){
+  const search = document.getElementById("search").value.toLowerCase();
+  const cat = document.getElementById("categoryFilter").value;
+  const sort = document.getElementById("sortBy").value;
+
+  let rows = [...fundData];
+
+  if(search){
+    rows = rows.filter(f=>f.name.toLowerCase().includes(search));
+  }
+
+  if(cat !== "All"){
+    rows = rows.filter(f=>f.category === cat);
+  }
+
+  if(sort){
+    rows.sort((a,b)=>b.returns[sort]-a.returns[sort]);
+  }
+
+  const container = document.getElementById("fundRows");
+  container.innerHTML = "";
+
+  rows.forEach(f=>{
+    container.innerHTML += `
+      <div class="row">
+        <div>
+          <div class="fund-name">${f.name}</div>
+          <div class="category">${f.category}</div>
+        </div>
+        <div>â‚¹${f.nav}</div>
+        ${Object.keys(periods).map(p=>{
+          const v = f.returns[p];
+          if(v === null) return `<div>-</div>`;
+          return `<div class="${v>=0?'pos':'neg'}">${v}%</div>`;
+        }).join("")}
+      </div>
+    `;
+  });
+}
+
+document.getElementById("search").oninput = render;
+document.getElementById("categoryFilter").onchange = render;
+document.getElementById("sortBy").onchange = render;
+
+loadFunds();
+</script>
+
+</body>
+</html>

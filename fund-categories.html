@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fund Performance | GAINPATH FINMART</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="images/logo.jpg">
+<style>
+:root{
+  --primary:#0b2f45;
+  --accent:#F57C00;
+  --bg:#f8fafc;
+  --card:#ffffff;
+  --muted:#64748b;
+}
+
+*{box-sizing:border-box;font-family:'Inter', sans-serif;}
+
+body{
+  margin:0;
+  background:var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- RESPONSIVE HEADER --- */
+.header{
+  background:var(--primary);
+  color:#fff;
+  padding: 25px 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* --- SCROLLABLE TABS (The Fix) --- */
+.tabs-container {
+  background: #fff;
+  padding: 15px 0;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 70px; /* Adjusts based on header height */
+  z-index: 90;
+}
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  padding: 0 20px;
+  overflow-x: auto; /* Enables horizontal scroll */
+  white-space: nowrap; /* Prevents wrapping */
+  -webkit-overflow-scrolling: touch; /* Smooth scroll on iPhone */
+  scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+
+/* Hide scrollbar for Chrome/Safari */
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  border-radius: 50px; /* Pill shape */
+  background: #f1f5f9;
+  color: #475569;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  flex-shrink: 0; /* Prevents squashing */
+}
+
+.tab.active {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(11, 47, 69, 0.2);
+}
+
+/* --- CATEGORY GRID --- */
+.grid {
+  padding: 25px 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Desktop Grid */
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card span {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 16px;
+}
+
+.arrow {
+  font-size: 18px;
+  color: var(--muted);
+  background: #f1f5f9;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --- MOBILE SPECIFIC FIXES --- */
+@media (max-width: 768px) {
+  .header {
+    padding: 15px 20px;
+  }
+  
+  .header h1 {
+    font-size: 18px; /* Smaller font prevents cutoff */
+  }
+
+  .tabs-container {
+    top: 54px; /* Matches new mobile header height */
+    padding: 10px 0;
+  }
+
+  .grid {
+    grid-template-columns: 1fr; /* 1 column on mobile for full width cards */
+    padding: 20px;
+  }
+  
+  .card {
+    padding: 20px; /* Slightly compact cards */
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h1>📈 Fund Performance</h1>
+</div>
+
+<div class="tabs-container">
+  <div class="tabs">
+    <div class="tab active" onclick="loadCategories('Equity', this)">Equity</div>
+    <div class="tab" onclick="loadCategories('Debt', this)">Debt</div>
+    <div class="tab" onclick="loadCategories('Hybrid', this)">Hybrid</div>
+    <div class="tab" onclick="loadCategories('Solution Oriented', this)">Solution Oriented</div>
+    <div class="tab" onclick="loadCategories('Others', this)">Others</div>
+  </div>
+</div>
+
+<div class="grid" id="categoryGrid"></div>
+
+<script>
+const CATEGORY_MAP = {
+  Equity: [
+    "Flexi Cap", "Large Cap", "Large & Mid Cap", "Mid Cap", "ELSS",
+    "Index / ETF", "Value", "Multi Cap", "Small Cap", "Sectoral",
+    "Contra", "Fund of Funds"
+  ],
+  Debt: [
+    "Liquid", "Short Duration", "Corporate Bond", "Dynamic Bond",
+    "Credit Risk", "Money Market"
+  ],
+  Hybrid: [
+    "Balanced Advantage", "Aggressive Hybrid", "Conservative Hybrid", "Multi Asset"
+  ],
+  "Solution Oriented": [
+    "Retirement Fund", "Children Fund"
+  ],
+  Others: [
+    "Arbitrage", "International", "FOF Overseas"
+  ]
+};
+
+function loadCategories(type, element){
+  // 1. Update Active Tab UI
+  if(element) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    element.classList.add('active');
+    
+    // Auto-scroll the tab into view on mobile
+    element.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }
+
+  // 2. Render Grid
+  const grid = document.getElementById("categoryGrid");
+  grid.innerHTML = "";
+  
+  // Add animation class for smooth fade-in (optional, can be added to CSS)
+  CATEGORY_MAP[type].forEach(cat => {
+    grid.innerHTML += `
+      <div class="card" onclick="openCategory('${type}','${cat}')">
+        <span>${cat} Fund</span>
+        <div class="arrow">&rarr;</div>
+      </div>
+    `;
+  });
+}
+
+function openCategory(type, category){
+  window.location.href =
+    `fund-list.html?type=${encodeURIComponent(type)}&category=${encodeURIComponent(category)}`;
+}
+
+// Initial Load
+loadCategories("Equity", document.querySelector('.tab.active'));
+</script>
+
+</body>
+</html>

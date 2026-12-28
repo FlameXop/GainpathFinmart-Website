@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GAINPATH FINMART Pvt Ltd</title>
+  <link rel="icon" type="image/png" href="images/logo.jpg">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+/* --- 1. GLOBAL VARIABLES --- */
+:root {
+  --primary: #0b3c5d;
+  --accent: #F57C00;
+  --bg: #f8fafc;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+body { background: var(--bg); color: var(--text-main); line-height: 1.7; overflow-x: hidden; }
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+
+/* --- 2. TOP BAR --- */
+.top-bar {
+  background: #0a2e47;
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 40px;
+  font-size: 13px;
+  font-weight: 500;
+  position: relative;
+  z-index: 1001;
+}
+
+.top-left, .top-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.top-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.top-icons a { color: rgba(255,255,255,0.8); }
+.top-icons a:hover { color: #fff; transform: translateY(-2px); }
+
+/* --- 3. GLASS NAVBAR --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  white-space: nowrap;
+}
+.logo img { height: 45px; width: auto; }
+
+.navbar nav {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.navbar nav a {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  padding: 5px 0;
+}
+
+.navbar nav a:hover, .navbar nav a.active { color: var(--primary); }
+
+/* DROPDOWN */
+.nav-item { position: relative; }
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 240px;
+  background: #fff;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+  padding: 10px 0;
+  border-radius: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.2s ease;
+  border: 1px solid var(--border);
+}
+.nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
+.dropdown-menu li a { display: block; padding: 10px 20px; font-size: 14px; color: #444; }
+.dropdown-menu li a:hover { background: #f1f5f9; color: var(--primary); }
+
+/* --- MOBILE NAV (SWIPEABLE) --- */
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 15px;
+    text-align: center;
+  }
+  
+  .top-left, .top-right { 
+    justify-content: center; 
+    font-size: 12px; 
+    flex-wrap: wrap; 
+  }
+
+  .navbar {
+    padding: 10px 15px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .logo img { height: 35px; }
+
+  .navbar nav {
+    width: 100vw;
+    margin-left: -15px;
+    padding: 10px 20px;
+    gap: 25px;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    scrollbar-width: none;
+  }
+  .navbar nav::-webkit-scrollbar { display: none; }
+  .dropdown-menu { display: none !important; }
+}
+
+/* --- 4. HERO SECTION --- */
+.hero {
+  background: linear-gradient(135deg, #0b3c5d, #134e70);
+  padding: 80px 40px 140px;
+  color: #fff;
+  border-bottom-left-radius: 50px;
+  border-bottom-right-radius: 50px;
+}
+
+.hero-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.hero-text h1 { font-size: 48px; font-weight: 800; line-height: 1.2; margin-bottom: 20px; }
+.hero-text p { font-size: 18px; opacity: 0.9; margin-bottom: 30px; }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  padding: 14px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  display: inline-block;
+  box-shadow: 0 10px 20px rgba(245, 124, 0, 0.3);
+}
+.btn-outline {
+  border: 2px solid rgba(255,255,255,0.3);
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-left: 10px;
+}
+
+.hero-image img { width: 100%; animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+/* --- 5. FLOATING STATS --- */
+.stats {
+  max-width: 1000px;
+  margin: -70px auto 60px;
+  background: #0f172a;
+  border-radius: 24px;
+  padding: 40px;
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  position: relative;
+  z-index: 10;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.stats h2 { font-size: 36px; color: var(--accent); font-weight: 800; margin-bottom: 5px; }
+.stats p { color: #94a3b8; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* --- 6. SERVICES & CARDS --- */
+.container { max-width: 1200px; margin: auto; padding: 0 20px; }
+.section-title { text-align: center; font-size: 32px; font-weight: 700; color: var(--primary); margin-bottom: 50px; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
+
+.service-card {
+  background: #fff;
+  padding: 40px 30px;
+  border-radius: 24px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  border: 1px solid #f1f5f9;
+  transition: transform 0.3s;
+}
+.service-card:hover { transform: translateY(-10px); border-color: var(--accent); }
+.service-image { height: 160px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+.service-image img { max-height: 100%; max-width: 100%; object-fit: contain; }
+.service-card h3 { font-size: 20px; color: var(--primary); margin-bottom: 10px; }
+
+/* --- 7. TESTIMONIALS --- */
+.testimonials {
+  background: var(--primary);
+  color: #fff;
+  padding: 80px 20px;
+  text-align: center;
+  margin-top: 80px;
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial {
+  display: none; /* Hidden by default */
+  animation: fadeIn 1s ease-in-out;
+}
+
+.testimonial.active {
+  display: block; /* Visible when active */
+}
+
+.testimonial p { font-size: 22px; font-style: italic; max-width: 800px; margin: 0 auto 25px; line-height: 1.6; }
+.testimonial h4 { color: var(--accent); font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- 8. FOOTER --- */
+.replica-footer { background: #fff; padding: 60px 20px 40px; border-top: 1px solid #e5e5e5; }
+.footer-content { max-width: 1200px; margin: 0 auto; text-align: justify; }
+.footer-disclaimer { font-size: 14px; color: #666; margin-bottom: 20px; }
+.highlight-text { color: var(--accent); font-weight: 700; }
+.footer-bottom-links { text-align: center; border-top: 1px solid #ddd; padding-top: 25px; margin-top: 20px; }
+.legal-links a { font-weight: 700; margin: 0 5px; color: #333; }
+
+@media (max-width: 768px) {
+  .hero { padding: 60px 20px 100px; text-align: center; }
+  .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+  .hero-buttons { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+  .btn-outline { margin-left: 0; }
+  .stats { flex-direction: column; gap: 30px; margin: -60px 20px 60px; padding: 30px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-left">
+    <i class="fa-solid fa-phone"></i> 
+    <span>+91 9971400096</span>
+    <span>+91 9958850096</span>
+  </div>
+  
+  <div class="top-icons">
+    <a href="https://www.instagram.com/gainpathfinmart/"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://www.linkedin.com/in/gaurav-luthra-9719074"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://www.facebook.com/share/1AkSL6yxto/"><i class="fa-brands fa-facebook"></i></a>
+    <a href="https://whatsapp.com/channel/0029Vb6GQ0PAu3aO8tJ4i93d"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+
+  <div class="top-right">
+    <i class="fa-solid fa-envelope"></i> 
+    <span>gainpathfinmart@gmail.com</span>
+  </div>
+</div>
+
+<header class="navbar">
+  <div class="logo">
+    <img src="images/logo.jpg" alt="GainPath Logo">
+    GAINPATH FINMART
+  </div>
+  <nav>
+    <a href="home.html" class="active">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="fund-categories.html">Fund Performance</a>
+    
+    <li class="nav-item">
+      <a href="products.html">Products & Services ▾</a>
+      <ul class="dropdown-menu">
+        <li><a href="mutual-funds.html">Mutual Funds</a></li>
+        <li><a href="life-insurance.html">Life Insurance</a></li>
+        <li><a href="general-insurance.html">General Insurance</a></li>
+        <li><a href="health-insurance.html">Health Insurance</a></li>
+        <li><a href="fixed-deposits.html">Fixed Deposits</a></li>
+        <li><a href="pms.html">PMS</a></li>
+        <li><a href="aif.html">AIF</a></li>
+        <li><a href="sif.html">SIF</a></li>
+        <li><a href="loan.html">Loan</a></li>
+        <li><a href="financial-planning.html">Financial Planning</a></li>
+      </ul>
+    </li>
+
+    <a href="calculators.html">Calculators</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text fade-in">
+      <h1>Pathway to Gain Prosperity</h1>
+      <p>Smart investments. Trusted advice. Helping you grow wealth with confidence.</p>
+      <div class="hero-buttons">
+        <a href="contact.html" class="btn-primary">Get Free Consultation</a>
+        <a href="about.html" class="btn-outline">Know More</a>
+      </div>
+    </div>
+    <div class="hero-image fade-in">
+      <img src="images/hero-finance.png" alt="Financial Growth">
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div>
+    <h2 data-count="1200">1200+</h2>
+    <p>Happy Clients</p>
+  </div>
+  <div>
+    <h2>AMFI</h2>
+    <p>Registered Distributor</p>
+  </div>
+  <div>
+    <h2>25+</h2>
+    <p>Years Experience</p>
+  </div>
+</section>
+
+<section class="container" style="padding: 60px 20px;">
+  <h2 class="section-title">Our Core Services</h2>
+  <div class="card-grid">
+    <div class="service-card">
+      <div class="service-image"><img src="images/mutualfunds.png" alt="Mutual Funds"></div>
+      <h3>Mutual Funds</h3>
+      <p>Long-term wealth creation with expert guidance.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-image"><img src="images/insurance.png" alt="Insurance"></div>
+      <h3>Insurance</h3>
+      <p>Life & health protection for your family.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-image"><img src="images/planning.webp" alt="Financial Planning"></div>
+      <h3>Financial Planning</h3>
+      <p>Goal-based planning tailored to you.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-image"><img src="images/loans.jpg" alt="Loans"></div>
+      <h3>Loans</h3>
+      <p>Smart loan solutions with best rates.</p>
+    </div>
+  </div>
+</section>
+
+<section class="container" style="padding: 40px 20px; text-align: center;">
+  <h2 class="section-title">Popular Calculators</h2>
+  <div class="card-grid">
+    <a href="calculators.html" class="service-card" style="padding: 30px; display:block; text-decoration:none;">
+      <h3 style="margin:0;">SIP Calculator</h3>
+    </a>
+    <a href="calculators.html" class="service-card" style="padding: 30px; display:block; text-decoration:none;">
+      <h3 style="margin:0;">Lumpsum Calculator</h3>
+    </a>
+    <a href="calculators.html" class="service-card" style="padding: 30px; display:block; text-decoration:none;">
+      <h3 style="margin:0;">Retirement Planner</h3>
+    </a>
+    <a href="calculators.html" class="service-card" style="padding: 30px; display:block; text-decoration:none;">
+      <h3 style="margin:0;">Education Planner</h3>
+    </a>
+  </div>
+  <div style="margin-top: 40px;">
+    <a href="calculators.html" class="btn-primary">View All Calculators</a>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="testimonial-container">
+    <div class="testimonial active">
+      <p>“Extremely satisfied with the investment guidance. The team at GainPath truly understands market dynamics.”</p>
+      <h4>Anil Sharma</h4>
+    </div>
+    <div class="testimonial">
+      <p>“Clear strategy, transparent advice, and excellent service. My portfolio has never looked better.”</p>
+      <h4>Rahul Verma</h4>
+    </div>
+    <div class="testimonial">
+      <p>“They helped me plan my retirement perfectly. I feel much more secure about my future now.”</p>
+      <h4>Sneha Gupta</h4>
+    </div>
+  </div>
+</section>
+
+<footer class="replica-footer">
+  <div class="footer-content">
+    
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> Mutual Fund investments</span> are subject to market risks, read all scheme related documents carefully. Past performance is not an indicator of future returns. Before making an investment, please contact the investment expert for designing a portfolio that suits your needs. However, if you plan to create a portfolio yourself, please consider your individual needs and understand the risks involved.
+    </p>
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> BONDS </span>: RBI Bond | Capital Gain Bonds | Gold BONDS
+    </p>
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> Risk Factors</span> – Investments in Mutual Funds are subject to Market Risks. Read all scheme related documents carefully before investing. Mutual Fund Schemes do not assure or guarantee any returns. Past performances of any Mutual Fund Scheme may or may not be sustained in future. There is no guarantee that the investment objective of any suggested scheme shall be achieved.
+    </p>
+
+    <div class="amfi-details">
+      <p>AMFI Registered Mutual Fund Distributor | ARN- 344292 | Date of initial Registration: 04/11/2017 | Current validity: 31/10/2028.</p>
+      <p class="grievance">Grievance email id- <a href="mailto:gainpathfinmart@gmail.com">gainpathfinmart@gmail.com</a></p>
+    </div>
+
+    <div class="footer-bottom-links">
+      <span class="copyright">Copyright ©2025 GAINPATH FINMART. All rights reserved.</span>
+      <nav class="legal-links">
+        <a href="disclaimer.html">Disclaimer</a> |
+        <a href="disclouser.html">Disclosure</a> |
+        <a href="privacy.html">Privacy Policy</a> |
+        <a href="tc.html">T & C</a> |
+        <a href="https://www.sebi.gov.in/filings/mutual-funds.html">SID/SAI/KIM</a> |
+        <a href="https://resources.investwellonline.com/due-diligence/AMFI_Code-of-Conduct.pdf">Code of Conduct</a>
+      </nav>
+    </div>
+
+  
+  </div>
+</footer>
+
+<script>
+/* 1. TESTIMONIAL AUTO SLIDER */
+document.addEventListener("DOMContentLoaded", () => {
+    const testimonials = document.querySelectorAll(".testimonial");
+    let index = 0;
+
+    if (testimonials.length > 0) {
+        setInterval(() => {
+            testimonials[index].classList.remove("active");
+            index = (index + 1) % testimonials.length;
+            testimonials[index].classList.add("active");
+        }, 4000);
+    }
+});
+
+/* 2. SCROLL REVEAL ANIMATIONS */
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+});
+
+document.querySelectorAll('.fade-in, .service-card').forEach(el => {
+    el.style.opacity = "0";
+    el.style.transform = "translateY(20px)";
+    el.style.transition = "all 0.8s ease";
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>

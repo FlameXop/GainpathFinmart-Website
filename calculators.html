@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Financial Calculators | GAINPATH FINMART</title>
+<link rel="icon" type="image/png" href="images/logo.jpg">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- GLOBAL VARIABLES --- */
+:root {
+  --primary: #0b2f45;
+  --accent: #F57C00;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body { background: var(--bg); color: var(--text-main); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+
+/* 1. GLASS NAVBAR */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 20px; color: var(--primary); }
+.logo img { height: 40px; width: auto; }
+.navbar nav { display: flex; gap: 25px; }
+.navbar nav a { text-decoration: none; color: var(--text-main); font-weight: 600; font-size: 15px; transition: color 0.3s; }
+.navbar nav a:hover, .navbar nav a.active { color: var(--primary); }
+
+@media (max-width: 768px) {
+  .navbar { padding: 10px 20px; flex-direction: column; align-items: flex-start; }
+  .navbar nav { width: 100%; overflow-x: auto; padding: 10px 0; gap: 20px; white-space: nowrap; scrollbar-width: none; }
+  .navbar nav::-webkit-scrollbar { display: none; }
+}
+
+/* 2. HERO SECTION */
+.page-hero {
+  background: radial-gradient(circle at center, #134e70 0%, #0b2f45 100%);
+  padding: 80px 20px 120px; /* Increased bottom padding for overlap */
+  text-align: center;
+  color: #fff;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+  width: 100%;
+}
+.page-hero h1 { font-size: 42px; font-weight: 800; letter-spacing: -1px; margin-bottom: 10px; }
+.page-hero p { font-size: 18px; color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto; }
+
+/* 3. FIXED CONTAINER & GRID */
+.container { 
+  width: 100%;
+  max-width: 1200px; 
+  margin: 0 auto; /* Centers the container */
+  padding: 0 20px; 
+  position: relative;
+}
+
+.content-wrapper { 
+  margin-top: -80px; /* Pulls grid up into hero */
+  z-index: 10;
+}
+
+.calc-grid {
+  display: grid;
+  /* This ensures cards are at least 300px wide, but fill space evenly */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  justify-content: center;
+}
+
+.calc-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 30px;
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.calc-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border-color: var(--accent);
+}
+
+.calc-card h3 {
+  color: var(--primary);
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* 4. FORM INPUTS */
+input {
+  width: 100%;
+  padding: 14px 15px;
+  margin-bottom: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #f8fafc;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 124, 0, 0.1);
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s;
+  font-size: 15px;
+}
+
+button:hover {
+  background: var(--accent);
+}
+
+p[id$="Result"] {
+  margin-top: 15px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+  background: #f0f9ff;
+  padding: 12px;
+  border-radius: 10px;
+  text-align: center;
+  min-height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed #bae6fd;
+}
+
+/* 5. FOOTER (PRESERVED) */
+.replica-footer { background-color: #ffffff; color: #333333; padding: 60px 20px 40px; font-family: 'Poppins', sans-serif; border-top: 1px solid #e5e5e5; margin-top: 80px; }
+.footer-content { max-width: 1200px; margin: 0 auto; text-align: justify; }
+.footer-disclaimer { font-size: 16px; line-height: 1.6; margin-bottom: 25px; color: #4a4a4a; }
+.amfi-details { text-align: center; margin: 40px 0; font-size: 16px; font-weight: 600; color: #000; }
+.amfi-details p { margin-bottom: 8px; }
+.amfi-details a { color: #333; text-decoration: none; }
+.footer-bottom-links { text-align: center; border-top: 1px solid #ddd; padding-top: 25px; margin-top: 20px; font-size: 16px; font-weight: 600; }
+.copyright { color: #666; margin-right: 10px; }
+.legal-links { display: inline-block; }
+.legal-links a { text-decoration: none; color: #000; font-weight: 700; margin: 0 5px; transition: color 0.3s ease; }
+.legal-links a:hover { color: #0B3C5D; text-decoration: underline; }
+.highlight-text { color: #F57C00; font-weight: 700; }
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .page-hero h1 { font-size: 30px; }
+  .calc-grid { grid-template-columns: 1fr; /* Full width cards on mobile */ }
+  .footer-disclaimer { text-align: left; font-size: 15px; }
+  .footer-bottom-links { display: flex; flex-direction: column; gap: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <img src="images/logo.jpg" alt="GainPath Logo">
+    GAINPATH FINMART
+  </div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="fund-categories.html">Fund Performance</a>
+    <a href="products.html">Products & Services</a>
+    <a href="calculators.html" class="active">Calculators</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+</header>
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Financial Calculators</h1>
+    <p>Plan your future with precision using our suite of tools.</p>
+  </div>
+</section>
+
+<div class="container content-wrapper">
+  <div class="calc-grid">
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-seedling" style="color:var(--accent);"></i> SIP Calculator</h3>
+      <input type="number" id="sipAmount" placeholder="Monthly Investment (₹)">
+      <input type="number" id="sipRate" placeholder="Expected Return (%)">
+      <input type="number" id="sipYears" placeholder="Years">
+      <button onclick="calculateSIP()">Calculate</button>
+      <p id="sipResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-money-bill-wave" style="color:var(--accent);"></i> Lumpsum Calculator</h3>
+      <input type="number" id="lumpAmount" placeholder="Investment Amount (₹)">
+      <input type="number" id="lumpRate" placeholder="Expected Return (%)">
+      <input type="number" id="lumpYears" placeholder="Years">
+      <button onclick="calculateLumpsum()">Calculate</button>
+      <p id="lumpResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-house-chimney" style="color:var(--accent);"></i> EMI Calculator</h3>
+      <input type="number" id="emiLoan" placeholder="Loan Amount (₹)">
+      <input type="number" id="emiRate" placeholder="Interest Rate (%)">
+      <input type="number" id="emiYears" placeholder="Loan Tenure (Years)">
+      <button onclick="calculateEMI()">Calculate</button>
+      <p id="emiResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-umbrella-beach" style="color:var(--accent);"></i> Retirement Planner</h3>
+      <input type="number" id="currentAge" placeholder="Current Age">
+      <input type="number" id="retireAge" placeholder="Retirement Age">
+      <input type="number" id="monthlyExpense" placeholder="Monthly Expense (₹)">
+      <input type="number" id="inflation" placeholder="Inflation (%)">
+      <button onclick="calculateRetirement()">Calculate</button>
+      <p id="retireResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-graduation-cap" style="color:var(--accent);"></i> Education Goal</h3>
+      <input type="number" id="eduCost" placeholder="Current Cost (₹)">
+      <input type="number" id="eduYears" placeholder="Years Left">
+      <input type="number" id="eduInflation" placeholder="Inflation (%)">
+      <button onclick="calculateEducation()">Calculate</button>
+      <p id="eduResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-ring" style="color:var(--accent);"></i> Wedding Goal</h3>
+      <input type="number" id="wedCost" placeholder="Current Cost (₹)">
+      <input type="number" id="wedYears" placeholder="Years Left">
+      <input type="number" id="wedInflation" placeholder="Inflation (%)">
+      <button onclick="calculateWedding()">Calculate</button>
+      <p id="wedResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-child" style="color:var(--accent);"></i> Child Education</h3>
+      <input type="number" id="childCost" placeholder="Current Cost (₹)">
+      <input type="number" id="childYears" placeholder="Years Left">
+      <input type="number" id="childInflation" placeholder="Inflation (%)">
+      <button onclick="calculateChild()">Calculate</button>
+      <p id="childResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-money-bill-transfer" style="color:var(--accent);"></i> SWP Calculator</h3>
+      <input type="number" id="swpCorpus" placeholder="Total Investment (₹)">
+      <input type="number" id="swpRate" placeholder="Return (%)">
+      <input type="number" id="swpMonthly" placeholder="Monthly Withdrawal (₹)">
+      <button onclick="calculateSWP()">Calculate</button>
+      <p id="swpResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-arrow-trend-up" style="color:var(--accent);"></i> SIP Top-Up</h3>
+      <input type="number" id="sipBase" placeholder="Base SIP (₹)">
+      <input type="number" id="sipTopup" placeholder="Yearly Top-Up (₹)">
+      <input type="number" id="sipYears2" placeholder="Years">
+      <input type="number" id="sipRate2" placeholder="Return (%)">
+      <button onclick="calculateSIPTopup()">Calculate</button>
+      <p id="sipTopupResult">Result will appear here</p>
+    </div>
+
+    <div class="calc-card">
+      <h3><i class="fa-solid fa-hourglass-half" style="color:var(--accent);"></i> Cost of Delay</h3>
+      <input type="number" id="delayAmount" placeholder="Monthly SIP (₹)">
+      <input type="number" id="delayYears" placeholder="Delay (Years)">
+      <input type="number" id="delayRate" placeholder="Return (%)">
+      <button onclick="calculateDelay()">Calculate</button>
+      <p id="delayResult">Result will appear here</p>
+    </div>
+
+  </div>
+</div>
+
+<footer class="replica-footer">
+  <div class="footer-content">
+    
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> Mutual Fund investments</span> are subject to market risks, read all scheme related documents carefully. Past performance is not an indicator of future returns. Before making an investment, please contact the investment expert for designing a portfolio that suits your needs. However, if you plan to create a portfolio yourself, please consider your individual needs and understand the risks involved.
+    </p>
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> BONDS </span>: RBI Bond | Capital Gain Bonds | Gold BONDS
+    </p>
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> Risk Factors</span> – Investments in Mutual Funds are subject to Market Risks. Read all scheme related documents carefully before investing. Mutual Fund Schemes do not assure or guarantee any returns. Past performances of any Mutual Fund Scheme may or may not be sustained in future. There is no guarantee that the investment objective of any suggested scheme shall be achieved.
+    </p>
+
+    <div class="amfi-details">
+      <p>AMFI Registered Mutual Fund Distributor | ARN- 344292 | Date of initial Registration: 04/11/2017 | Current validity: 31/10/2028.</p>
+      <p class="grievance">Grievance email id- <a href="mailto:gainpathfinmart@gmail.com">gainpathfinmart@gmail.com</a></p>
+    </div>
+
+    <div class="footer-bottom-links">
+      <span class="copyright">Copyright ©2025 GAINPATH FINMART. All rights reserved.</span>
+      <nav class="legal-links">
+        <a href="disclaimer.html">Disclaimer</a> |
+        <a href="disclouser.html">Disclosure</a> |
+        <a href="privacy.html">Privacy Policy</a> |
+        <a href="tc.html">T & C</a> |
+        <a href="https://www.sebi.gov.in/filings/mutual-funds.html">SID/SAI/KIM</a> |
+        <a href="https://resources.investwellonline.com/due-diligence/AMFI_Code-of-Conduct.pdf">Code of Conduct</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

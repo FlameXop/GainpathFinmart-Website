@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products & Services | GAINPATH FINMART</title>
+<meta name="description" content="Explore our wide range of financial services including Mutual Funds, Insurance, PMS, AIF, and Loans.">
+<link rel="icon" type="image/png" href="images/logo.jpg">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* --- 1. GLOBAL THEME --- */
+:root {
+  --primary: #0b2f45;
+  --accent: #F57C00;
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+body { background: var(--bg); color: var(--text-main); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+/* --- 2. GLASS NAVBAR --- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 40px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--primary);
+}
+
+.logo img { height: 40px; width: auto; }
+
+.navbar nav {
+  display: flex;
+  gap: 25px;
+}
+
+.navbar nav a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 15px;
+  transition: color 0.3s;
+}
+
+.navbar nav a:hover, .navbar nav a.active {
+  color: var(--primary);
+}
+
+/* MOBILE NAV SCROLL */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 10px 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar nav {
+    width: 100%;
+    overflow-x: auto;
+    padding: 10px 0;
+    gap: 20px;
+    white-space: nowrap;
+    scrollbar-width: none;
+  }
+  .navbar nav::-webkit-scrollbar { display: none; }
+}
+
+/* --- 3. HERO SECTION --- */
+.hero {
+  background: radial-gradient(circle at center, #134e70 0%, #0b2f45 100%);
+  padding: 80px 20px;
+  text-align: center;
+  color: #fff;
+  border-bottom-left-radius: 40px;
+  border-bottom-right-radius: 40px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: rgba(255,255,255,0.8);
+  font-size: 18px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* --- 4. BENTO SERVICE GRID --- */
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.section { padding: 60px 0; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-top: -40px; /* Overlap effect */
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 35px;
+  text-decoration: none; /* Make entire card clickable */
+  color: inherit;
+  transition: all 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  border-color: var(--accent);
+}
+
+.card-icon {
+  width: 60px;
+  height: 60px;
+  background: #f1f5f9;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: var(--primary);
+  margin-bottom: 20px;
+  transition: background 0.3s;
+}
+
+.card:hover .card-icon {
+  background: var(--accent);
+  color: #fff;
+}
+
+.card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 15px;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.learn-more {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* --- FOOTER (Standard Replica) --- */
+.replica-footer { background: #fff; padding: 60px 20px 40px; border-top: 1px solid #e5e5e5; margin-top: 80px; }
+.footer-content { max-width: 1200px; margin: 0 auto; }
+.footer-disclaimer { font-size: 14px; color: #666; margin-bottom: 20px; text-align: justify; }
+.highlight-text { color: var(--accent); font-weight: 700; }
+.amfi-details { text-align: center; margin: 40px 0; font-weight: 600; color: #000; }
+.footer-bottom-links { text-align: center; border-top: 1px solid #eee; padding-top: 25px; margin-top: 20px; }
+.legal-links a { text-decoration: none; color: #333; font-weight: 600; margin: 0 5px; font-size: 14px; }
+
+/* Mobile Adjustments */
+@media (max-width: 768px) {
+  .hero { padding: 60px 20px 100px; } /* Extra bottom padding for overlap */
+  .hero h1 { font-size: 32px; }
+  .card-grid { grid-template-columns: 1fr; margin-top: -60px; }
+  .card { padding: 30px; }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <div class="logo">
+    <img src="images/logo.jpg" alt="GainPath Logo">
+    GAINPATH FINMART
+  </div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="fund-categories.html">Fund Performance</a>
+    <a href="products.html" class="active">Products & Services</a>
+    <a href="calculators.html">Calculators</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <h1>Our Products & Services</h1>
+    <p>Comprehensive financial solutions tailored for your growth.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="card-grid">
+
+      <a href="mutual-funds.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Mutual Funds</h3>
+          <p>Expertly curated funds for long-term wealth creation, tax saving, and liquidity needs.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="life-insurance.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <h3>Life Insurance</h3>
+          <p>Secure your family's future with term plans, endowment policies, and whole life covers.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="health-insurance.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-user-doctor"></i></div>
+          <h3>Health Insurance</h3>
+          <p>Comprehensive medical coverage for you and your family against rising healthcare costs.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="general-insurance.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-car-burst"></i></div>
+          <h3>General Insurance</h3>
+          <p>Protection for your assets including Car, Bike, Travel, and Home insurance.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="fixed-deposits.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-vault"></i></div>
+          <h3>Fixed Deposits</h3>
+          <p>Corporate FDs with higher interest rates and capital safety for stable returns.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="pms.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-briefcase"></i></div>
+          <h3>PMS</h3>
+          <p>Portfolio Management Services for HNI clients looking for customized equity strategies.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="aif.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+          <h3>AIF</h3>
+          <p>Alternative Investment Funds for sophisticated investors seeking non-traditional assets.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="sif.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-cubes-stacked"></i></div>
+          <h3>SIF</h3>
+          <p>Structured products designed to offer market-linked returns with capital protection.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="loan.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+          <h3>Loans</h3>
+          <p>Smart loan solutions including Home, Personal, and Business loans at competitive rates.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+      <a href="financial-planning.html" class="card">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+          <h3>Financial Planning</h3>
+          <p>360-degree comprehensive planning to map your investments to your life goals.</p>
+        </div>
+        <span class="learn-more">View Details <i class="fa-solid fa-arrow-right"></i></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<footer class="replica-footer">
+  <div class="footer-content">
+    
+   <p class="footer-disclaimer">
+     <span class="highlight-text"> Mutual Fund investments</span> are subject to market risks, read all scheme related documents carefully. Past performance is not an indicator of future returns. Before making an investment, please contact the investment expert for designing a portfolio that suits your needs. However, if you plan to create a portfolio yourself, please consider your individual needs and understand the risks involved.
+    </p>
+ <p class="footer-disclaimer">
+           <span class="highlight-text"> BONDS </span>: RBI Bond | Capital Gain Bonds | Gold BONDS
+            </p>
+    <p class="footer-disclaimer">
+      <span class="highlight-text"> Risk Factors</span> – Investments in Mutual Funds are subject to Market Risks. Read all scheme related documents carefully before investing. Mutual Fund Schemes do not assure or guarantee any returns. Past performances of any Mutual Fund Scheme may or may not be sustained in future. There is no guarantee that the investment objective of any suggested scheme shall be achieved.
+    </p>
+
+    <div class="amfi-details">
+      <p>AMFI Registered Mutual Fund Distributor | ARN- 344292 | Date of initial Registration: 04/11/2017 | Current validity: 31/10/2028.</p>
+      <p class="grievance">Grievance email id- <a href="mailto:gainpathfinmart@gmail.com">gainpathfinmart@gmail.com</a></p>
+    </div>
+
+    <div class="footer-bottom-links">
+      <span class="copyright">Copyright ©2025 GAINPATH FINMART. All rights reserved.</span>
+      <nav class="legal-links">
+                   <a href="disclaimer.html">Disclaimer</a> |
+              <a href="disclouser.html">Disclosure</a> |
+              <a href="privacy.html">Privacy Policy</a> |
+              <a href="tc.html">T & C</a> |
+              <a href="https://www.sebi.gov.in/filings/mutual-funds.html">SID/SAI/KIM</a> |
+              <a href="https://resources.investwellonline.com/due-diligence/AMFI_Code-of-Conduct.pdf">Code of Conduct</a>
+      </nav>
+    </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
